@@ -1,0 +1,22 @@
+apiVersion: game.respawn.gg/v1alpha1
+kind: GameServer
+metadata:
+  labels:
+    app.kubernetes.io/name: respawn
+    app.kubernetes.io/managed-by: kustomize
+  name: creeper
+spec:
+  game: minecraft
+  version: "LATEST"
+  idleTimeoutSeconds: 600
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      memory: 2Gi
+  # NOTE: image and port are intentionally omitted to demonstrate CRD defaulting.
+  # After you apply this, run:
+  #   kubectl get gameserver creeper -o yaml
+  # and you'll see spec.image=itzg/minecraft-server and spec.port=25565 filled in
+  # by the API server from the schema defaults — values you never typed.

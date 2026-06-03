@@ -1,0 +1,23 @@
+# kind cluster config for respawn (local dev)
+#
+# Single control-plane node. A Pod inside kind is NOT reachable from the host by
+# default. extraPortMappings forward host ports -> NodePorts on the kind node so
+# a Minecraft client running on the Mac can connect to a GameServer Pod.
+#
+# Minecraft Java edition uses TCP 25565. Kubernetes NodePorts live in 30000-32767,
+# so we pin the GameServer Service to a NodePort in that range and map it back to
+# the friendly host port. Three slots = up to three concurrent local servers.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30565   # NodePort the GameServer Service will expose
+        hostPort: 25565        # what the Minecraft client connects to on the host
+        protocol: TCP
+      - containerPort: 30566
+        hostPort: 25566
+        protocol: TCP
+      - containerPort: 30567
+        hostPort: 25567
+        protocol: TCP
